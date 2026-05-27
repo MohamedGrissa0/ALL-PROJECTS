@@ -1,0 +1,19 @@
+import React, { createContext, useContext, useState } from "react";
+
+const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [otp, setOTP] = useState("");
+  const [email, setemail] = useState("");
+  const [isopened, setisopened] = useState(true);
+
+  return (
+    <AuthContext.Provider value={{ otp, setOTP, email, setemail, isopened, setisopened }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => {
+  return useContext(AuthContext);
+};

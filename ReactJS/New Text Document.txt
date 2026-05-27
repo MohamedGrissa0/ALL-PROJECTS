@@ -1,0 +1,23 @@
+flex-1 ya5ou be9i space
+USEEFECT EXECUTE EACH CHANGE  
+
+  useEffect(() => {
+   console.log("hh") execute its changes 
+  });
+
+ useEffect(() => {
+   console.log("hh") execute first render  
+  },[]);    
+
+
+ useEffect(() => {
+   console.log("hh") execute every specific value change 
+  },[value]);   
+
+
+
+
+
+
+
+24

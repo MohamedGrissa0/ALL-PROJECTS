@@ -1,0 +1,25 @@
+
+use state (tetbadal ken ysir render maneha ki tzid heja wala taml action (lfeyda function lezm tekml) , tenzel 3la button) vs useref (change its value instantly without waiting for rendering)   (test3mlha f hajet mat7tejech rerender)   
+  
+exmple 
+
+
+4
+6 const [count, setCount] = useState(0);
+7 const countRef = useRef(0);
+8
+9 const handleIncrement = () => {
+10 setCount (count + 1);
+11 countRef.current++;
+12
+13 console.log('State:', count); 0 1 ....
+14 console.log('Ref:', countRef.current); 1  2 ...
+15 };
+16
+17 return (
+18 <div className='tutorial'>
+19 Count: {count}
+20 <button onClick={handleIncrement}>Increment</button>
+21 </div>
+22 );
+23 }

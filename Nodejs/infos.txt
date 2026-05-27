@@ -1,0 +1,78 @@
+Joins the specified paths into one
+throw => specifc error msg
+
+
+===================================================================== 
+
+
+    fs.readFile(path.join(__dirname,"files","./o.txt"),'utf8', (err, data) => {
+        try {
+            if (data.length <10) {
+                throw "raho fer8a";
+            }
+            console.log(data)
+    
+        }
+        catch(err)
+        {
+            console.log(err)
+        }
+        
+    })
+=====================================================================
+
+fs promise 
+
+const fs = require("fs").promises
+const path = require('path')
+
+
+
+const fileop = async() =>
+{
+   try
+   {
+   const data  = await fs.readFile(path.join(__dirname,"files","o.txt"),"utf8")
+   console.log(data)
+   }
+   catch(err)
+{   console.log(err)
+}}
+fileop()
+
+
+=====================================================================
+
+file to file 
+
+ const fs = require('fs');
+
+ const rs = fs.createReadStream('./files/n.txt', { encoding: 'utf8' });
+
+ const ws = fs.createWriteStream('./files/new.txt');
+ rs.on('data', (dataChunk) => {     
+ ws.write(dataChunk);
+ })
+
+ ==============================
+
+
+  rs.on('data', (dataChunk) => {     
+ ws.write(dataChunk);) ===  rs.pipe(ws)
+
+
+ ==============================
+
+create Folder 
+
+
+if (!fs.existsSync('./new')) {
+fs.mkdir('./new', (err) => {
+if (err) throw err;
+console.log('Directory created')
+});
+}
+
+
+mkdir ! rmdir
+ ==============================

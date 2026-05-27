@@ -1,0 +1,48 @@
+import React, { useRef } from 'react';
+const App = () => {
+  const sliderRef = useRef(null);
+
+  const scroll = (scrollOffset) => {
+    if (sliderRef.current) {
+      sliderRef.current.scrollTo({
+        left: sliderRef.current.scrollLeft + scrollOffset,
+        behavior: 'smooth' // Apply smooth scrolling behavior
+      });
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center overflow-x-auto slider" ref={sliderRef}>
+        {/* Movie card components */}
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 1</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+        <div className="flex-none w-64 h-40 bg-gray-300 m-2">Movie 2</div>
+
+        {/* Add more movie cards as needed */}
+      </div>
+
+      <button
+        className="absolute top-1/2 transform -translate-y-1/2 left-2"
+        onClick={() => scroll(-200)}
+      >
+        Previous
+      </button>
+      <button
+        className="absolute top-1/2 transform -translate-y-1/2 right-2"
+        onClick={() => scroll(200)}
+      >
+        Next
+      </button>
+    </div>
+  );
+};
+
+export default App;

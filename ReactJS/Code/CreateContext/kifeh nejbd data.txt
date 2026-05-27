@@ -1,0 +1,14 @@
+import React from 'react';
+
+import { useAuth } from "../../Pages/AuthContext";
+const Home = () => {
+	const { isopened, setisopened } = useAuth();
+
+  return (
+	<div className="">
+	
+  </div>
+);
+};
+
+export default Home;

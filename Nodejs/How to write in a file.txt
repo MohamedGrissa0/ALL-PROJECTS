@@ -1,0 +1,7 @@
+fs.writeFile(path.join(__dirname,'a.txt') ,'hevfvlo bitch' ,(err) => {
+if(err)
+{
+    throw err
+}
+console.log('data')
+})
